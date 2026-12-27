@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #050706;
+  --bg-secondary: #101811;
+  --accent-primary: #c7ff8a;
+  --accent-secondary: #b4f58a;
+  --text-main: #f2f5ed;
+  --text-muted: #a5b49c;
+  --border-subtle: #263126;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle cinema film grain overlay */
+.film-grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 -0.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  filter: invert(1);
+  opacity: 0.04;
+}
+
+/* Kinetic motion presets for project previews when no external MP4 is supplied */
+@keyframes kb-push-in {
+  0% { transform: scale(1.0) translate3d(0, 0, 0); }
+  50% { transform: scale(1.08) translate3d(-1%, -0.5%, 0); }
+  100% { transform: scale(1.0) translate3d(0, 0, 0); }
+}
+
+@keyframes kb-pan-right {
+  0% { transform: scale(1.07) translate3d(-2.2%, 0, 0); }
+  50% { transform: scale(1.07) translate3d(2.2%, -0.6%, 0); }
+  100% { transform: scale(1.07) translate3d(-2.2%, 0, 0); }
+}
+
+@keyframes kb-drift-up {
+  0% { transform: scale(1.06) translate3d(0, 1.8%, 0); }
+  50% { transform: scale(1.09) translate3d(0.6%, -1.8%, 0); }
+  100% { transform: scale(1.06) translate3d(0, 1.8%, 0); }
+}
+
+@keyframes kb-kinetic-zoom {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  35% { transform: scale(1.11) translate3d(-1.5%, 0.4%, 0); }
+  65% { transform: scale(1.05) translate3d(1.2%, -0.6%, 0); }
+  100% { transform: scale(1.01) translate3d(0, 0, 0); }
+}
+
+@keyframes kb-pull-back {
+  0% { transform: scale(1.1) translate3d(0, -0.5%, 0); }
+  50% { transform: scale(1.01) translate3d(0, 0.5%, 0); }
+  100% { transform: scale(1.1) translate3d(0, -0.5%, 0); }
+}
+
+@keyframes reel-sweep {
+  0% { transform: translateX(-110%); opacity: 0; }
+  35% { opacity: 0.28; }
+  100% { transform: translateX(180%); opacity: 0; }
+}
+
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(7px); opacity: 1; }
+}
+
+.motion-push-in { animation: kb-push-in 14s ease-in-out infinite; }
+.motion-pan-right { animation: kb-pan-right 16s ease-in-out infinite; }
+.motion-drift-up { animation: kb-drift-up 15s ease-in-out infinite; }
+.motion-kinetic-zoom { animation: kb-kinetic-zoom 9s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.motion-pull-back { animation: kb-pull-back 15s ease-in-out infinite; }
+.motion-grade-sweep { animation: kb-push-in 18s ease-in-out infinite; }
+
+.reel-paused {
+  animation-play-state: paused !important;
+}
+
+.animate-reel-sweep {
+  animation: reel-sweep 5.5s ease-in-out infinite;
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+/* Range input styling for color grading comparison slider */
+.grade-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-push-in,
+  .motion-pan-right,
+  .motion-drift-up,
+  .motion-kinetic-zoom,
+  .motion-pull-back,
+  .motion-grade-sweep,
+  .animate-reel-sweep,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
+}
+
+/* Hero WebGL loader ring (avoid Tailwind v4 .ring conflict) */
+.loader-ring {
+  width: 196px;
+  height: 196px;
+  overflow: visible;
+}
+
+.loader-ring circle {
+  fill: rgba(199, 255, 138, 0.16);
+  r: 1.5px;
+  transition: fill 0.22s ease, r 0.22s ease;
+}
+
+.loader-ring circle[data-on] {
+  fill: var(--accent-primary);
+  r: 2.1px;
+}
+
+/* Hairline skill indicator animation */
+.skill-bar-fill {
+  transform-origin: left center;
+}
